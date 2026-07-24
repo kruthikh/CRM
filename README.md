@@ -34,3 +34,6 @@ A full-stack MERN CRM.
 **Employees 1 to 5**
 - Email: `emp1@crm.com` ... `emp5@crm.com`
 - Password: `password123`
+
+# CRM
+A Customer Relationship Management (CRM) system developed during my internship.
