@@ -35,7 +35,7 @@ exports.deleteActivity = async (req, res, next) => {
   res.json({ success: true, message: 'Activity deleted.' });
 };
 
-// Get upcoming tasks for current user
+
 exports.getMyTasks = async (req, res) => {
   const tasks = await Activity.find({
     assignedTo: req.user._id,

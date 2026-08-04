@@ -6,7 +6,7 @@ const APIFeatures = require('../utils/APIFeatures');
 const auditLog = require('../middleware/auditLogger');
 const notificationService = require('../services/notification.service');
 
-// --- Job Postings ---
+
 exports.getAllJobPostings = async (req, res) => {
   const features = new APIFeatures(JobPosting.find(), req.query).filter().search(['title', 'department']).sort().paginate();
   const [jobs, total] = await Promise.all([features.query.populate('hiringManager', 'firstName lastName'), JobPosting.countDocuments()]);
@@ -37,7 +37,7 @@ exports.deleteJobPosting = async (req, res, next) => {
   res.json({ success: true, message: 'Job posting removed.' });
 };
 
-// --- Candidates ---
+
 exports.getAllCandidates = async (req, res) => {
   const { jobId } = req.query;
   const filter = jobId ? { jobPosting: jobId } : {};
@@ -64,7 +64,7 @@ exports.getCandidate = async (req, res, next) => {
 
 exports.createCandidate = async (req, res) => {
   const candidate = await Candidate.create({ ...req.body, createdBy: req.user._id });
-  // Increment job application count
+  
   await JobPosting.findByIdAndUpdate(candidate.jobPosting, { $inc: { applications: 1 } });
   res.status(201).json({ success: true, data: candidate });
 };
@@ -88,12 +88,12 @@ exports.deleteCandidate = async (req, res, next) => {
   res.json({ success: true, message: 'Candidate removed.' });
 };
 
-// --- Interviews ---
+
 exports.scheduleInterview = async (req, res, next) => {
   const interview = await Interview.create({ ...req.body, createdBy: req.user._id });
-  // Link interview to candidate
+  
   await Candidate.findByIdAndUpdate(interview.candidate, { $push: { interviews: interview._id } });
-  // Notify interviewers
+  
   for (const interviewerId of interview.interviewers) {
     await notificationService.create({ type: 'interview_scheduled', title: 'Interview Scheduled', message: `You have an interview scheduled on ${interview.scheduledAt.toDateString()}.`, link: `/hr/candidates/${interview.candidate}`, recipient: interviewerId, createdBy: req.user._id });
   }

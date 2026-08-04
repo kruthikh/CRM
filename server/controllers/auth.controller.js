@@ -4,9 +4,9 @@ const AppError = require('../utils/AppError');
 const auditLog = require('../middleware/auditLogger');
 const { generateTokens, setRefreshCookie } = require('../middleware/auth');
 
-// @desc    Register a new user
-// @route   POST /api/auth/register
-// @access  Public
+
+
+
 exports.register = async (req, res, next) => {
   const { firstName, lastName, email, password } = req.body;
 
@@ -24,7 +24,7 @@ exports.register = async (req, res, next) => {
     lastName,
     email,
     password,
-    role: 'employee', // Default role for open signup
+    role: 'employee', 
     isActive: true,
   });
 
@@ -53,9 +53,9 @@ exports.register = async (req, res, next) => {
   });
 };
 
-// @desc    Login
-// @route   POST /api/auth/login
-// @access  Public
+
+
+
 exports.login = async (req, res, next) => {
   const { email, password } = req.body;
 
@@ -75,7 +75,7 @@ exports.login = async (req, res, next) => {
 
   const { accessToken, refreshToken } = generateTokens(user._id);
 
-  // Store refresh token hash in DB
+  
   user.refreshToken = refreshToken;
   user.lastLogin = new Date();
   await user.save({ validateBeforeSave: false });
@@ -99,9 +99,9 @@ exports.login = async (req, res, next) => {
   });
 };
 
-// @desc    Refresh access token
-// @route   POST /api/auth/refresh
-// @access  Public (requires refresh cookie)
+
+
+
 exports.refresh = async (req, res, next) => {
   const token = req.cookies?.refreshToken;
   if (!token) return next(new AppError('No refresh token provided.', 401));
@@ -125,9 +125,9 @@ exports.refresh = async (req, res, next) => {
   }
 };
 
-// @desc    Logout
-// @route   POST /api/auth/logout
-// @access  Private
+
+
+
 exports.logout = async (req, res, next) => {
   const user = await User.findById(req.user._id).select('+refreshToken');
   if (user) {
@@ -141,21 +141,21 @@ exports.logout = async (req, res, next) => {
   res.json({ success: true, message: 'Logged out successfully.' });
 };
 
-// @desc    Get current user
-// @route   GET /api/auth/me
-// @access  Private
+
+
+
 exports.getMe = async (req, res) => {
   const user = await User.findById(req.user._id).populate('employeeId', 'department designation');
   res.json({ success: true, data: user });
 };
 
-// @desc    Update current user profile
-// @route   PATCH /api/auth/me
-// @access  Private
+
+
+
 exports.updateMe = async (req, res, next) => {
   const { firstName, lastName, phone, preferences } = req.body;
 
-  // Prevent role/password change through this endpoint
+  
   if (req.body.password || req.body.role) {
     return next(new AppError('Use dedicated endpoints to change password or role.', 400));
   }
@@ -171,9 +171,9 @@ exports.updateMe = async (req, res, next) => {
   res.json({ success: true, data: updated });
 };
 
-// @desc    Change password
-// @route   PATCH /api/auth/change-password
-// @access  Private
+
+
+
 exports.changePassword = async (req, res, next) => {
   const { currentPassword, newPassword } = req.body;
   const user = await User.findById(req.user._id).select('+password');

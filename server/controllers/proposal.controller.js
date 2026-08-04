@@ -27,7 +27,7 @@ exports.updateProposal = async (req, res, next) => {
   if (!proposal) return next(new AppError('Proposal not found.', 404));
   const before = proposal.toObject();
 
-  // Save version on significant changes
+  
   if (req.body.lineItems && proposal.status !== 'Draft') {
     proposal.versions.push({
       versionNumber: proposal.currentVersion,
@@ -41,6 +41,7 @@ exports.updateProposal = async (req, res, next) => {
       createdBy: req.user._id,
     });
     proposal.currentVersion += 1;
+    
   }
 
   Object.assign(proposal, req.body);

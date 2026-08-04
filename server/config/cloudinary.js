@@ -8,7 +8,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-// Generic storage factory
+
 const createStorage = (folder, allowedFormats = ['jpg', 'jpeg', 'png', 'pdf', 'doc', 'docx']) => {
   return new CloudinaryStorage({
     cloudinary,
@@ -20,7 +20,7 @@ const createStorage = (folder, allowedFormats = ['jpg', 'jpeg', 'png', 'pdf', 'd
   });
 };
 
-// Upload helpers
+
 const uploadProfilePhoto = multer({ storage: createStorage('profile-photos', ['jpg', 'jpeg', 'png', 'webp']), limits: { fileSize: 5 * 1024 * 1024 } });
 const uploadResume = multer({ storage: createStorage('resumes', ['pdf', 'doc', 'docx']), limits: { fileSize: 10 * 1024 * 1024 } });
 const uploadDocument = multer({ storage: createStorage('documents', ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png']), limits: { fileSize: 20 * 1024 * 1024 } });

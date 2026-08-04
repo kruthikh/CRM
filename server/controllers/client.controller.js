@@ -38,7 +38,7 @@ exports.deleteClient = async (req, res, next) => {
   res.json({ success: true, message: 'Client deleted.' });
 };
 
-// Get expiring contracts (within 30 days)
+
 exports.getExpiringContracts = async (req, res) => {
   const days = parseInt(req.query.days) || 30;
   const cutoff = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
